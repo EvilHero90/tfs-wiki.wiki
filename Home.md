@@ -506,12 +506,17 @@ globalevent:register()
 
 ***
 
+***
+
 <a name="MonsterType"/>
 
 ##### MonsterType("name")
 > **Description:** <ul><li>There are 2 different ways in which we can create/edit a MonsterType</li><li>[1) Traditional way with direct lua function calls](#monstertypeluafunctionexample)</li><li>[2) Table masking system](#monstertypetablemaskingexample)</li></ul>  
 > **Interface:** <ul><li>[onThink(...)](#monstertypeonthink)</li><li>[onAppear(...)](#monstertypeonappear)</li><li>[onDisappear()](#monstertypeondisappear)</li><li>[onMove(...)](#monstertypeonmove)</li><li>[onSay(...)](#monstertypeonsay)</li></ul> 
 > **Sub Functions:** <ul>
+	<li>In order to create a new MonsterType:</li>
+	<li>[Game.createMonsterType(name)](#monstertypeluafunctionexample)</li>
+	<li>Boolean Functions:</li>
 	<li>[isAttackable(bool)](#monstertypeluafunctionexample)</li>
 	<li>[isConvinceable(bool)](#monstertypeluafunctionexample)</li>
 	<li>[isSummonable(bool)](#monstertypeluafunctionexample)</li>
@@ -522,17 +527,66 @@ globalevent:register()
 	<li>[canPushItems(bool)](#monstertypeluafunctionexample)</li>
 	<li>[canPushCreatures(bool)](#monstertypeluafunctionexample)</li>
 	<li>[canPushCreatures(bool)](#monstertypeluafunctionexample)</li>
+	<li>Integer Functions:</li>
+	<li>[health(health)](#monstertypeluafunctionexample)</li>
+	<li>[maxHealth(maxHealth)](#monstertypeluafunctionexample)</li>
+	<li>[experience(exp)](#monstertypeluafunctionexample)</li>
+	<li>[addElement(type, percent)](#monstertypeluafunctionexample)</li>
+	<li>[maxSummons(ammount)](#monstertypeluafunctionexample)</li>
+	<li>[armor(armor)](#monstertypeluafunctionexample)</li>
+	<li>[defense(defense)](#monstertypeluafunctionexample)</li>
+	<li>[corpseId(id)](#monstertypeluafunctionexample)</li>
+	<li>[manaCost(mana)](#monstertypeluafunctionexample)</li>
+	<li>[baseSpeed(speed)](#monstertypeluafunctionexample)</li>
+	<li>[light(color, level)](#monstertypeluafunctionexample)</li>
+	<li>[staticAttackChance(chance)](#monstertypeluafunctionexample)</li>
+	<li>[targetDistance(distance)](#monstertypeluafunctionexample)</li>
+	<li>[yellChance(chance)](#monstertypeluafunctionexample)</li>
+	<li>[yellSpeedTicks(ticks)](#monstertypeluafunctionexample)</li>
+	<li>[changeTargetChance(chance)](#monstertypeluafunctionexample)</li>
+	<li>[changeTargetSpeed(interval)](#monstertypeluafunctionexample)</li>
+	<li>String Functions:</li>
+	<li>[name(name)](#monstertypeluafunctionexample)</li>
+	<li>[nameDescription(description)](#monstertypeluafunctionexample)</li>
+	<li>[combatImmunity(immunity)](#monstertypeluafunctionexample)</li>
+	<li>[conditionImmunity(immunity)](#monstertypeluafunctionexample)</li>
+	<li>[addVoice(sentence, interval, chance, yell)](#monstertypeluafunctionexample)</li>
+	<li>[registerEvent(name)](#monstertypeluafunctionexample)</li>
+	<li>[addSummonname, interval, chance)](#monstertypeluafunctionexample)</li>
+	<li>[race(race)](#monstertypeluafunctionexample)</li>
+	<li>Get Functions:</li>
+	<li>[getAttackList()](#monstertypeluafunctionexample)</li>
+	<li>[getDefenseList()](#monstertypeluafunctionexample)</li>
+	<li>[getElementList()](#monstertypeluafunctionexample)</li>
+	<li>[getVoices()](#monstertypeluafunctionexample)</li>
+	<li>[getLoot()](#monstertypeluafunctionexample)</li>
+	<li>[getCreatureEvents()](#monstertypeluafunctionexample)</li>
+	<li>[getSumonList()](#monstertypeluafunctionexample)</li>
+	<li>Userdata Functions:</li>
+	<li>[addAttack(monsterspell)](#monstertypeluafunctionexample)</li>
+	<li>[addDefense(monsterspell)](#monstertypeluafunctionexample)</li>
+	<li>[addLoot(loot)](#monstertypeluafunctionexample)</li>
+	<li>[outfit(outfit)](#monstertypeluafunctionexample)</li>
 	</ul>   
+> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+
+***
+
+***
+
+<a name="monstertypeluafunctionexample"/>
+
+##### 1) Traditional way with direct lua function calls
+> **Description:** <ul><li>This will show how to create a MonsterType from scratch</li></ul>   
 > **Example:** 
 ```Lua
-local globalevent = GlobalEvent("example")
+local m = Game.createMonsterType("example")
 
-function globalevent.onThink(...)
-	return true
-end
+m:name("Example")
+m:nameDescription("example")
+m:experience(1000)
 
-globalevent:interval(1000) -- will be executed every 1000ms
-globalevent:register()
+-- rest todo
 ```
 > [[To the top]](#wiki-wrapper) **Added in version:** 1.3
 
