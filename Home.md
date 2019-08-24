@@ -505,3 +505,35 @@ globalevent:register()
 > [[To the top]](#wiki-wrapper) **Added in version:** 1.3
 
 ***
+
+<a name="MonsterType"/>
+
+##### MonsterType("name")
+> **Description:** <ul><li>There are 2 different ways in which we can create/edit a MonsterType</li><li>[1) Traditional way with direct lua function calls](#monstertypeluafunctionexample)</li><li>[2) Table masking system](#monstertypetablemaskingexample)</li></ul>  
+> **Interface:** <ul><li>[onThink(...)](#monstertypeonthink)</li><li>[onAppear(...)](#monstertypeonappear)</li><li>[onDisappear()](#monstertypeondisappear)</li><li>[onMove(...)](#monstertypeonmove)</li><li>[onSay(...)](#monstertypeonsay)</li></ul> 
+> **Sub Functions:** <ul>
+	<li>[isAttackable(bool)](#monstertypeluafunctionexample)</li>
+	<li>[isConvinceable(bool)](#monstertypeluafunctionexample)</li>
+	<li>[isSummonable(bool)](#monstertypeluafunctionexample)</li>
+	<li>[isIllusionable(bool)](#monstertypeluafunctionexample)</li>
+	<li>[isHostile(bool)](#monstertypeluafunctionexample)</li>
+	<li>[isPushable(bool)](#monstertypeluafunctionexample)</li>
+	<li>[isHealthHidden(bool)](#monstertypeluafunctionexample)</li>
+	<li>[canPushItems(bool)](#monstertypeluafunctionexample)</li>
+	<li>[canPushCreatures(bool)](#monstertypeluafunctionexample)</li>
+	<li>[canPushCreatures(bool)](#monstertypeluafunctionexample)</li>
+	</ul>   
+> **Example:** 
+```Lua
+local globalevent = GlobalEvent("example")
+
+function globalevent.onThink(...)
+	return true
+end
+
+globalevent:interval(1000) -- will be executed every 1000ms
+globalevent:register()
+```
+> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+
+***
