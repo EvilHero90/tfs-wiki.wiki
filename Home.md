@@ -1,21 +1,20 @@
 ## Revscriptsys
 https://github.com/otland/forgottenserver/wiki/Revscriptsys
 
-Revscriptsys is a new way to register your scripts in an easy drag and drop way without the need to register it with XML.
-Basically, you just place your lua file into `data/scripts/`, or any subfolder according to your taste, except for monster files, which go into `data/monsters/lua/`.
-It supports usage of multiple different metatables in one file (Actions, MoveEvents, GlobalEvents, ...) which comes in hand if you do prolonged quests and such, which usually would need to be done in different files.
-You must design your script in a `header` and `footer` way as shown in the following example.
+Revscriptsys is a new alternative way to register scripts so that you don't need to do it via XML. You just need to place your lua scripts inside `data/scripts/`, or any subfolder of it if you want. Monster scripts are, however, placed in a different path: `data/monsters/lua/` (or any subfolder of it, like before).
+This system supports the usage of different metatables in the same script (Actions, MoveEvents, GlobalEvents...). This comes in hand if you do prolonged quests (for example), which otherwise would need separate files for each metatable.
+The script must contain a `header` and `footer`, as shown in the following example.
 
 Action `onUse` example:
 ```lua
-local testAction = Action() -- this is our `header`, the first thing we have to write (except for configuration tables and such)
+local testAction = Action() -- this is our header, the first thing we have to write (except for configuration tables and such)
 
 function testAction.onUse(player, item, fromPosition, target, toPosition, isHotkey) -- now we can design the action itself
 	return print("We used this item: " .. item.itemid)
 end
 
 testAction:id(2550) -- the item is a scythe
-testAction:register() -- this is our `footer`, it has to be the last function executed
+testAction:register() -- this is our footer, it has to be the last function executed
 ```
 
 ### Available metatables:
