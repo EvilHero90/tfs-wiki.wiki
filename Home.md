@@ -1,50 +1,62 @@
 ## Revscriptsys
 https://github.com/otland/forgottenserver/wiki/Revscriptsys
 
-Revscriptsys is a new way to register your scripts in an easy drag and drop way without the need to register it with xml.  
-Basicly you just place your .lua file into `data/scripts/` or any subfolder according to your taste, except for monster files, they go into `data/monsters/lua/`.  
-It supports multiple different interface methods to be used in one file (Actions, Moveevents, GlobalEvents, ...) which comes in hand if you do prolonged quests and such which usually would need to be done in different files.  
-You certainly have to design your script in a `header` and `footer` way.  
-Action `onUse` example:  
-```lua
-local testAction = Action() -- this would be the `header` first thing we have to write (unless configuration tables and such)
+Revscriptsys is a new way to register your scripts in an easy drag and drop way without the need to register it with XML.
+Basically, you just place your lua file into `data/scripts/`, or any subfolder according to your taste, except for monster files, which go into `data/monsters/lua/`.
+It supports usage of multiple different metatables in one file (Actions, MoveEvents, GlobalEvents, ...) which comes in hand if you do prolonged quests and such, which usually would need to be done in different files.
+You must design your script in a `header` and `footer` way as shown in the following example.
 
-function testAction.onUse(player, item, fromPosition, itemEx, toPosition, isHotkey) -- now we can design the action itself
-	return print("We used this item: .." item.itemid)
+Action `onUse` example:
+```lua
+local testAction = Action() -- this is our `header`, the first thing we have to write (except for configuration tables and such)
+
+function testAction.onUse(player, item, fromPosition, target, toPosition, isHotkey) -- now we can design the action itself
+	return print("We used this item: " .. item.itemid)
 end
 
 testAction:id(2550) -- the item is a scythe
-testAction:register() -- this is our `footer` it has to be the last function executed.
+testAction:register() -- this is our `footer`, it has to be the last function executed
 ```
-### Available methods:
-[Action()](#action)  
-[CreatureEvent("name")](#creatureevent)  
-[GlobalEvent("name")](#globalevent)  
-[MonsterType("name")](#monstertype)  
-[MoveEvent()](#moveevent)  
-[Spell("name")](#spell)  
-[TalkAction("words")](#talkaction)  
-[Weapon(WEAPON_TYPE)](#weapon)  
+
+### Available metatables:
+
+[Action()](#action)
+
+[CreatureEvent("name")](#creatureevent)
+
+[GlobalEvent("name")](#globalevent)
+
+[MonsterType("name")](#monstertype)
+
+[MoveEvent()](#moveevent)
+
+[Spell("name")](#spell)
+
+[TalkAction("words")](#talkaction)
+
+[Weapon(WEAPON_TYPE)](#weapon)
 
 ***
 
 <a name="action"/>
 
-##### Action()
-> **Interface:** <ul><li>onUse</li></ul> 
-> **Sub Functions:** <ul><li>[id(ids)](#actionid)</li><li>[aid(aids)](#actionaid)</li><li>[uid(uids)](#actionuid)</li><li>[allowFarUse(bool)](#actionallowfaruse)</li><li>[blockWalls(bool)](#actionblockwalls)</li><li>[checkFloor(bool)](#actioncheckfloor)</li></ul>   
-> **Example:** 
-```Lua
+#### Action()
+> **Interfaces:** <ul><li>onUse</li></ul>
+> **Methods:** <ul><li>[id(ids)](#actionid)</li><li>[aid(aids)](#actionaid)</li><li>[uid(uids)](#actionuid)</li><li>[allowFarUse(bool)](#actionallowfaruse)</li><li>[blockWalls(bool)](#actionblockwalls)</li><li>[checkFloor(bool)](#actioncheckfloor)</li></ul>
+> **Example:**
+```lua
 local action = Action()
 
-function action.onUse(player, item, fromPosition, itemEx, toPosition, isHotkey)
+function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
 action:id(2550)
 action:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -52,18 +64,20 @@ action:register()
 
 <a name="actionid"/>
 
-##### Action():id(id)  
-> **Description:** <ul><li>Registers the Action following itemid's</li></ul>  
-> **Parameters:** <ul><li>id(s)</li></ul>  
-> **Returns:** N/A  
-> **Example:**  
-```Lua
+##### Action:id(id)
+> **Description:** <ul><li>Registers the Action by chosen itemid(s)</li></ul>
+> **Parameters:** <ul><li>id(s)</li></ul>
+> **Returns:** N/A
+> **Example:**
+```lua
 local action = Action()
 
-action:id(1000) -- only registering 1 itemid
-action:id(1000,1001,1002,...) -- registering several itemid's
+action:id(1000) -- only registering one itemid
+action:id(1000,1001,1002,...) -- registering several itemids
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -71,18 +85,20 @@ action:id(1000,1001,1002,...) -- registering several itemid's
 
 <a name="actionaid"/>
 
-##### Action():aid(aid)  
-> **Description:** <ul><li>Registers the Action following actionid's</li></ul>  
-> **Parameters:** <ul><li>aid(s)</li></ul>  
-> **Returns:** N/A  
-> **Example:**  
-```Lua
+##### Action:aid(aid)
+> **Description:** <ul><li>Registers the Action by chosen actionid(s)</li></ul>
+> **Parameters:** <ul><li>aid(s)</li></ul>
+> **Returns:** N/A
+> **Example:**
+```lua
 local action = Action()
 
-action:aid(1000) -- only registering 1 actionid
-action:aid(1000,1001,1002,...) -- registering several actionid's
+action:aid(1000) -- only registering one actionid
+action:aid(1000,1001,1002,...) -- registering several actionids
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -90,18 +106,20 @@ action:aid(1000,1001,1002,...) -- registering several actionid's
 
 <a name="actionuid"/>
 
-##### Action():uid(uid)  
-> **Description:** <ul><li>Registers the Action following uniqueid's</li></ul>  
-> **Parameters:** <ul><li>uid(s)</li></ul>  
-> **Returns:** N/A  
-> **Example:**  
-```Lua
+##### Action:uid(uid)
+> **Description:** <ul><li>Registers the Action by chosen uniqueid(s)</li></ul>
+> **Parameters:** <ul><li>uid(s)</li></ul>
+> **Returns:** N/A
+> **Example:**
+```lua
 local action = Action()
 
-action:uid(1000) -- only registering 1 uniqueid
-action:uid(1000,1001,1002,...) -- registering several uniqueid's
+action:uid(1000) -- only registering one uniqueid
+action:uid(1000,1001,1002,...) -- registering several uniqueids
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -109,18 +127,19 @@ action:uid(1000,1001,1002,...) -- registering several uniqueid's
 
 <a name="actionallowfaruse"/>
 
-##### Action():allowFarUse(bool)  
-> **Description:** <ul><li>This is used for itemEx, it determines if the item can be used from a distance or not.</li><li>default = false</li></ul>  
-> **Parameters:** <ul><li>boolean value true/false</li></ul>  
-> **Returns:** N/A  
-> **Example:**  
-```Lua
+##### Action:allowFarUse(bool)
+> **Description:** <ul><li>Determines whether the item can be used on a target from a distance or not.</li><li>default: false</li></ul>
+> **Parameters:** <ul><li>boolean value (true or false)</li></ul>
+> **Returns:** N/A
+> **Example:**
+```lua
 local action = Action()
 
 action:allowFarUse(true)
-action:allowFarUse(false)
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -128,18 +147,19 @@ action:allowFarUse(false)
 
 <a name="actionblockwalls"/>
 
-##### Action():blockWalls(bool)  
-> **Description:** <ul><li>This is used to check if an action can be performed even if there is a wall between the Player and the action.</li><li>default = true</li></ul>  
-> **Parameters:** <ul><li>boolean value true/false</li></ul>  
-> **Returns:** N/A  
-> **Example:**  
-```Lua
+##### Action:blockWalls(bool)
+> **Description:** <ul><li>Determines whether the item can be used on a target even if there is a wall between the Player and the target.</li><li>default: true</li></ul>
+> **Parameters:** <ul><li>boolean value (true or false)</li></ul>
+> **Returns:** N/A
+> **Example:**
+```lua
 local action = Action()
 
-action:blockWalls(true)
 action:blockWalls(false)
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -147,18 +167,19 @@ action:blockWalls(false)
 
 <a name="actioncheckfloor"/>
 
-##### Action():checkFloor(bool)  
-> **Description:** <ul><li>This is used to check if an action can be performed even if it's executed on different floor than the Player itself.</li><li>default = true</li></ul>  
-> **Parameters:** <ul><li>boolean value true/false</li></ul>  
-> **Returns:** N/A  
-> **Example:**  
-```Lua
+##### Action:checkFloor(bool)
+> **Description:** <ul><li>Determines whether the item must be used on a target which is on the same floor level as the Player's.</li><li>default: true</li></ul>
+> **Parameters:** <ul><li>boolean value true/false</li></ul>
+> **Returns:** N/A
+> **Example:**
+```lua
 local action = Action()
 
-action:checkFloor(true)
 action:checkFloor(false)
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -166,11 +187,11 @@ action:checkFloor(false)
 
 <a name="creatureevent"/>
 
-##### CreatureEvent("name")
-> **Interface:** <ul><li>[onLogin(player)](#creatureevent)</li><li>[onLogout(player)](#creatureeventonLogout)</li><li>[onThink()](#creatureeventonthink)</li><li>[onPrepareDeath(...)](#creatureeventonpreparedeath)</li><li>[onDeath(...)](#creatureeventondeath)</li><li>[onKill(...)](#creatureeventonkill)</li><li>[onAdvance(...)](#creatureeventonadvance)</li><li>[onModalWindow(...)](#creatureeventonmodalwindow)</li><li>[onTextEdit(...)](#creatureeventontextedit)</li><li>[onHealthChange(...)](#creatureeventonhealthchange)</li><li>[onManaChange(...)](#creatureeventonmanachange)</li><li>[onExtendedOpCode()](#creatureeventonextendedopcode)</li></ul> 
-> **Sub Functions:** <ul><li>none</li></ul>   
-> **Example:** 
-```Lua
+#### CreatureEvent("name")
+> **Interfaces:** <ul><li>[onLogin(player)](#creatureevent)</li><li>[onLogout(player)](#creatureeventonLogout)</li><li>[onThink(creature, interval)](#creatureeventonthink)</li><li>[onPrepareDeath(creature, killer)](#creatureeventonpreparedeath)</li><li>[onDeath(creature, corpse, lasthitkiller, mostdamagekiller, lasthitunjustified, mostdamageunjustified)](#creatureeventondeath)</li><li>[onKill(creature, target)](#creatureeventonkill)</li><li>[onAdvance(player, skill, oldLevel, newLevel)](#creatureeventonadvance)</li><li>[onModalWindow(player, modalWindowId, buttonId, choiceId)](#creatureeventonmodalwindow)</li><li>[onTextEdit(player, item, text)](#creatureeventontextedit)</li><li>[onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)](#creatureeventonhealthchange)</li><li>[onManaChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)](#creatureeventonmanachange)</li><li>[onExtendedOpCode(player, opcode, buffer)](#creatureeventonextendedopcode)</li></ul>
+> **Methods:** <ul><li>none</li></ul>
+> **Example:**
+```lua
 local creatureevent = CreatureEvent("example")
 
 function creatureevent.onLogin(player)
@@ -179,7 +200,9 @@ end
 
 creatureevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -187,10 +210,10 @@ creatureevent:register()
 
 <a name="creatureeventonlogout"/>
 
-##### CreatureEvent().onLogout(player)
-> **Interface:** <ul><li>onLogout(player)</li></ul>   
-> **Example:** 
-```Lua
+##### CreatureEvent("name").onLogout(player)
+> **Interface:** <ul><li>onLogout(player)</li></ul>
+> **Example:**
+```lua
 local creatureevent = CreatureEvent("example")
 
 function creatureevent.onLogout(player)
@@ -199,7 +222,9 @@ end
 
 creatureevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -207,19 +232,21 @@ creatureevent:register()
 
 <a name="creatureeventonthink"/>
 
-##### CreatureEvent().onThink(...)
-> **Interface:** <ul><li>onThink(...)</li></ul>   
-> **Example:** 
-```Lua
+##### CreatureEvent("name").onThink(creature, interval)
+> **Interface:** <ul><li>onThink(creature, interval)</li></ul>
+> **Example:**
+```lua
 local creatureevent = CreatureEvent("example")
 
-function creatureevent.onThink(...)
+function creatureevent.onThink(creature, interval)
 	return true
 end
 
 creatureevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -227,19 +254,21 @@ creatureevent:register()
 
 <a name="creatureeventonpreparedeath"/>
 
-##### CreatureEvent().onPrepareDeath(...)
-> **Interface:** <ul><li>onPrepareDeath(...)</li></ul>   
-> **Example:** 
-```Lua
+##### CreatureEvent("name").onPrepareDeath(creature, killer)
+> **Interface:** <ul><li>onPrepareDeath(creature, killer)</li></ul>
+> **Example:**
+```lua
 local creatureevent = CreatureEvent("example")
 
-function creatureevent.onPrepareDeath(...)
+function creatureevent.onPrepareDeath(creature, killer)
 	return true
 end
 
 creatureevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -247,19 +276,21 @@ creatureevent:register()
 
 <a name="creatureeventondeath"/>
 
-##### CreatureEvent().onDeath(...)
-> **Interface:** <ul><li>onDeath(...)</li></ul>   
-> **Example:** 
-```Lua
+##### CreatureEvent("name").onDeath(creature, corpse, lasthitkiller, mostdamagekiller, lasthitunjustified, mostdamageunjustified)
+> **Interface:** <ul><li>onDeath(creature, corpse, lasthitkiller, mostdamagekiller, lasthitunjustified, mostdamageunjustified)</li></ul>
+> **Example:**
+```lua
 local creatureevent = CreatureEvent("example")
 
-function creatureevent.onDeath(...)
+function creatureevent.onDeath(creature, corpse, lasthitkiller, mostdamagekiller, lasthitunjustified, mostdamageunjustified)
 	return true
 end
 
 creatureevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -267,19 +298,21 @@ creatureevent:register()
 
 <a name="creatureeventonkill"/>
 
-##### CreatureEvent().onKill(...)
-> **Interface:** <ul><li>onKill(...)</li></ul>   
-> **Example:** 
-```Lua
+##### CreatureEvent("name").onKill(creature, target)
+> **Interface:** <ul><li>onKill(creature, target)</li></ul>
+> **Example:**
+```lua
 local creatureevent = CreatureEvent("example")
 
-function creatureevent.onKill(...)
+function creatureevent.onKill(creature, target)
 	return true
 end
 
 creatureevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -287,39 +320,42 @@ creatureevent:register()
 
 <a name="creatureeventonadvance"/>
 
-##### CreatureEvent().onAdvance(...)
-> **Interface:** <ul><li>onAdvance(...)</li></ul>   
-> **Example:** 
-```Lua
+##### CreatureEvent("name").onAdvance(player, skill, oldLevel, newLevel)
+> **Interface:** <ul><li>onAdvance(player, skill, oldLevel, newLevel)</li></ul>
+> **Example:**
+```lua
 local creatureevent = CreatureEvent("example")
 
-function creatureevent.onAdvance(...)
+function creatureevent.onAdvance(player, skill, oldLevel, newLevel)
 	return true
 end
 
 creatureevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
-
 ***
 
 <a name="creatureeventonmodalwindow"/>
 
-##### CreatureEvent().onModalWindow(...)
-> **Interface:** <ul><li>onModalWindow(...)</li></ul>   
-> **Example:** 
-```Lua
+##### CreatureEvent("name").onModalWindow(player, modalWindowId, buttonId, choiceId)
+> **Interface:** <ul><li>onModalWindow(player, modalWindowId, buttonId, choiceId)</li></ul>
+> **Example:**
+```lua
 local creatureevent = CreatureEvent("example")
 
-function creatureevent.onModalWindow(...)
+function creatureevent.onModalWindow(player, modalWindowId, buttonId, choiceId)
 	return true
 end
 
 creatureevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -327,19 +363,21 @@ creatureevent:register()
 
 <a name="creatureeventontextedit"/>
 
-##### CreatureEvent().onTextEdit(...)
-> **Interface:** <ul><li>onTextEdit(...)</li></ul>   
-> **Example:** 
-```Lua
+##### CreatureEvent("name").onTextEdit(player, item, text)
+> **Interface:** <ul><li>onTextEdit(player, item, text)</li></ul>
+> **Example:**
+```lua
 local creatureevent = CreatureEvent("example")
 
-function creatureevent.onTextEdit(...)
+function creatureevent.onTextEdit(player, item, text)
 	return true
 end
 
 creatureevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -347,19 +385,21 @@ creatureevent:register()
 
 <a name="creatureeventonhealthchange"/>
 
-##### CreatureEvent().onHealthChange(...)
-> **Interface:** <ul><li>onHealthChange(...)</li></ul>   
-> **Example:** 
-```Lua
+##### CreatureEvent("name").onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+> **Interface:** <ul><li>onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)</li></ul>
+> **Example:**
+```lua
 local creatureevent = CreatureEvent("example")
 
-function creatureevent.onHealthChange(...)
+function creatureevent.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
 	return true
 end
 
 creatureevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -367,19 +407,21 @@ creatureevent:register()
 
 <a name="creatureeventonmanachange"/>
 
-##### CreatureEvent().onManaChange(...)
-> **Interface:** <ul><li>onManaChange(...)</li></ul>   
-> **Example:** 
-```Lua
+##### CreatureEvent("name").onManaChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+> **Interface:** <ul><li>onManaChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)</li></ul>
+> **Example:**
+```lua
 local creatureevent = CreatureEvent("example")
 
-function creatureevent.onManaChange(...)
+function creatureevent.onManaChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
 	return true
 end
 
 creatureevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -387,19 +429,21 @@ creatureevent:register()
 
 <a name="creatureeventonextendedopcode"/>
 
-##### CreatureEvent().onExtendedOpCode(...)
-> **Interface:** <ul><li>onExtendedOpCode(...)</li></ul>   
-> **Example:** 
-```Lua
+##### CreatureEvent("name").onExtendedOpCode(player, opcode, buffer)
+> **Interface:** <ul><li>onExtendedOpCode(player, opcode, buffer)</li></ul>
+> **Example:**
+```lua
 local creatureevent = CreatureEvent("example")
 
-function creatureevent.onExtendedOpCode(...)
+function creatureevent.onExtendedOpCode(player, opcode, buffer)
 	return true
 end
 
 creatureevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -407,11 +451,11 @@ creatureevent:register()
 
 <a name="globalevent"/>
 
-##### GlobalEvent("name")
-> **Interface:** <ul><li>[onThink(...)](#globalevent)</li><li>[onTime(...)](#globaleventontime)</li><li>[onStartup()](#globaleventonstartup)</li><li>[onShutdown(...)](#globaleventonshutdown)</li><li>[onRecord(...)](#globaleventonrecord)</li></ul> 
-> **Sub Functions:** <ul><li>[time(time)](#globaleventontime)</li><li>[interval(ms)](#globalevent)</li></ul>   
-> **Example:** 
-```Lua
+#### GlobalEvent("name")
+> **Interfaces:** <ul><li>[onThink(interval)](#globalevent)</li><li>[onTime(interval)](#globaleventontime)</li><li>[onStartup()](#globaleventonstartup)</li><li>[onShutdown()](#globaleventonshutdown)</li><li>[onRecord(current, old)](#globaleventonrecord)</li></ul>
+> **Methods:** <ul><li>[time(time)](#globaleventontime)</li><li>[interval(ms)](#globalevent)</li></ul>
+> **Example:**
+```lua
 local globalevent = GlobalEvent("example")
 
 function globalevent.onThink(...)
@@ -421,7 +465,9 @@ end
 globalevent:interval(1000) -- will be executed every 1000ms
 globalevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -429,20 +475,22 @@ globalevent:register()
 
 <a name="globaleventontime"/>
 
-##### GlobalEvent().onTime(...)
-> **Interface:** <ul><li>onTime(...)</li></ul>   
-> **Example:** 
-```Lua
+##### GlobalEvent("name").onTime(interval)
+> **Interface:** <ul><li>onTime(interval)</li></ul>
+> **Example:**
+```lua
 local globalevent = GlobalEvent("example")
 
-function globalevent.onTime(...)
+function globalevent.onTime(interval)
 	return true
 end
 
 globalevent:time("08:00") -- will be executed each day on 8am
 globalevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -450,19 +498,21 @@ globalevent:register()
 
 <a name="globaleventonstartup"/>
 
-##### GlobalEvent().onStartup(...)
-> **Interface:** <ul><li>onStartup(...)</li></ul>   
-> **Example:** 
-```Lua
+##### GlobalEvent("name").onStartup()
+> **Interface:** <ul><li>onStartup()</li></ul>
+> **Example:**
+```lua
 local globalevent = GlobalEvent("example")
 
-function globalevent.onStartup(...)
+function globalevent.onStartup()
 	return true
 end
 
 globalevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -470,19 +520,21 @@ globalevent:register()
 
 <a name="globaleventonshutdown"/>
 
-##### GlobalEvent().onShutdown(...)
-> **Interface:** <ul><li>onShutdown(...)</li></ul>   
-> **Example:** 
-```Lua
+##### GlobalEvent("name").onShutdown()
+> **Interface:** <ul><li>onShutdown()</li></ul>
+> **Example:**
+```lua
 local globalevent = GlobalEvent("example")
 
-function globalevent.onShutdown(...)
+function globalevent.onShutdown()
 	return true
 end
 
 globalevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -490,19 +542,21 @@ globalevent:register()
 
 <a name="globaleventonrecord"/>
 
-##### GlobalEvent().onRecord(...)
-> **Interface:** <ul><li>onRecord(...)</li></ul>   
-> **Example:** 
-```Lua
+##### GlobalEvent("name").onRecord(current, old)
+> **Interface:** <ul><li>onRecord(current, old)</li></ul>
+> **Example:**
+```lua
 local globalevent = GlobalEvent("example")
 
-function globalevent.onRecord(...)
+function globalevent.onRecord(current, old)
 	return true
 end
 
 globalevent:register()
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -510,13 +564,13 @@ globalevent:register()
 
 <a name="MonsterType"/>
 
-##### MonsterType("name")
-> **Description:** <ul><li>We have created a table masking system, in order to make MonsterTypes easier maintain/create - able](#monstertypetablemaskingexample)</li></ul>  
-> **Interface:** <ul><li>[onThink(...)](#monstertypeonthink)</li><li>[onAppear(...)](#monstertypeonappear)</li><li>[onDisappear()](#monstertypeondisappear)</li><li>[onMove(...)](#monstertypeonmove)</li><li>[onSay(...)](#monstertypeonsay)</li></ul> 
-> **Sub Functions:** <ul>
-	<li>In order to create a new MonsterType:</li>
+#### MonsterType("name")
+> **Description:** <ul><li>We have created a table masking system, in order to make MonsterTypes easier to maintain/create [example](#monstertypetablemaskingexample)</li></ul>
+> **Interfaces:** <ul><li>[onThink(...)](#monstertypeonthink)</li><li>[onAppear(...)](#monstertypeonappear)</li><li>[onDisappear()](#monstertypeondisappear)</li><li>[onMove(...)](#monstertypeonmove)</li><li>[onSay(...)](#monstertypeonsay)</li></ul>
+> **Methods:** <ul>
+	Create a new MonsterType:
 	<li>[Game.createMonsterType(name)](#monstertypeluafunctionexample)</li>
-	<li>Boolean Functions:</li>
+	Boolean functions:
 	<li>[isAttackable(bool)](#monstertypeluafunctionexample)</li>
 	<li>[isConvinceable(bool)](#monstertypeluafunctionexample)</li>
 	<li>[isSummonable(bool)](#monstertypeluafunctionexample)</li>
@@ -527,7 +581,7 @@ globalevent:register()
 	<li>[canPushItems(bool)](#monstertypeluafunctionexample)</li>
 	<li>[canPushCreatures(bool)](#monstertypeluafunctionexample)</li>
 	<li>[canPushCreatures(bool)](#monstertypeluafunctionexample)</li>
-	<li>Integer Functions:</li>
+	Integer Functions:
 	<li>[health(health)](#monstertypeluafunctionexample)</li>
 	<li>[maxHealth(maxHealth)](#monstertypeluafunctionexample)</li>
 	<li>[experience(exp)](#monstertypeluafunctionexample)</li>
@@ -545,7 +599,7 @@ globalevent:register()
 	<li>[yellSpeedTicks(ticks)](#monstertypeluafunctionexample)</li>
 	<li>[changeTargetChance(chance)](#monstertypeluafunctionexample)</li>
 	<li>[changeTargetSpeed(interval)](#monstertypeluafunctionexample)</li>
-	<li>String Functions:</li>
+	String Functions:
 	<li>[name(name)](#monstertypeluafunctionexample)</li>
 	<li>[nameDescription(description)](#monstertypeluafunctionexample)</li>
 	<li>[combatImmunity(immunity)](#monstertypeluafunctionexample)</li>
@@ -554,7 +608,7 @@ globalevent:register()
 	<li>[registerEvent(name)](#monstertypeluafunctionexample)</li>
 	<li>[addSummonname, interval, chance)](#monstertypeluafunctionexample)</li>
 	<li>[race(race)](#monstertypeluafunctionexample)</li>
-	<li>Get Functions:</li>
+	Get Functions:
 	<li>[getAttackList()](#monstertypeluafunctionexample)</li>
 	<li>[getDefenseList()](#monstertypeluafunctionexample)</li>
 	<li>[getElementList()](#monstertypeluafunctionexample)</li>
@@ -562,13 +616,15 @@ globalevent:register()
 	<li>[getLoot()](#monstertypeluafunctionexample)</li>
 	<li>[getCreatureEvents()](#monstertypeluafunctionexample)</li>
 	<li>[getSummonList()](#monstertypeluafunctionexample)</li>
-	<li>Userdata Functions:</li>
+	Userdata Functions:
 	<li>[addAttack(monsterspell)](#monstertypeluafunctionexample)</li>
 	<li>[addDefense(monsterspell)](#monstertypeluafunctionexample)</li>
 	<li>[addLoot(loot)](#monstertypeluafunctionexample)</li>
 	<li>[outfit(outfit)](#monstertypeluafunctionexample)</li>
-	</ul>   
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+	</ul>
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
 
@@ -576,9 +632,9 @@ globalevent:register()
 
 <a name="monstertypetablemaskingexample"/>
 
-##### How to create a MonsterType from scratch. 
-> **Example:** 
-```Lua
+##### How to create a MonsterType from scratch.
+> **Example:**
+```lua
 local mType = Game.createMonsterType("example")
 local monster = {}
 monster.description = "an example"
@@ -694,6 +750,8 @@ end
 
 mType:register(monster)
 ```
-> [[To the top]](#wiki-wrapper) **Added in version:** 1.3
+> **Added in version:** 1.3
+>
+> [[To the top]](#wiki-wrapper)
 
 ***
